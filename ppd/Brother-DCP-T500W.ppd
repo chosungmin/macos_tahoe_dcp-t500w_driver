@@ -1,0 +1,177 @@
+*PPD-Adobe: "4.3"
+*%
+*% Brother DCP-T500W - CUPS PWG Raster driver
+*% Works on macOS 12+ including macOS 26.x (Darwin 25+)
+*%
+*% Print pipeline: app -> cgpdftoraster -> rastertopwg -> IPP (PWG-Raster)
+*% Printer URI: ipp://192.168.0.62/ipp/print  (update to match your IP)
+*%
+
+*FormatVersion:    "4.3"
+*FileVersion:      "1.1"
+*LanguageVersion:  English
+*LanguageEncoding: ISOLatin1
+*PCFileName:       "BRDCPT5W.PPD"
+*Manufacturer:     "Brother"
+*Product:          "(Brother DCP-T500W)"
+*ModelName:        "Brother DCP-T500W"
+*ShortNickName:    "Brother DCP-T500W"
+*NickName:         "Brother DCP-T500W (PWG Raster)"
+*PSVersion:        "(3010.000) 0"
+*LanguageLevel:    "3"
+*ColorDevice:      True
+*DefaultColorSpace: RGB
+*FileSystem:       False
+*Throughput:       "10"
+*LandscapeOrientation: Plus90
+*TTRasterizer: Type42
+
+*%=== CUPS filter chain: raster -> PWG Raster (natively supported by DCP-T500W) ===
+*cupsVersion: 2.0
+*cupsManualCopies: True
+*cupsModelNumber: 0x0000
+
+*% rastertopwg converts CUPS raster to PWG Raster 1.0 (image/pwg-raster)
+*cupsFilter: "application/vnd.cups-raster 50 rastertopwg"
+
+*%=== Printable margins (300 dpi native; margins in points = 1/72 inch) ===
+*% Left/Right: 3mm = 8.5pt | Top: 3mm | Bottom: 8.5mm = 24pt
+*HWMargins: 8.5 8.5 8.5 24.0
+
+*%=== Page Sizes ===
+*OpenUI *PageSize/Paper Size: PickOne
+*OrderDependency: 10 AnySetup *PageSize
+*DefaultPageSize: A4
+*PageSize A4/A4 (210x297mm):           "<</PageSize[595 842]/ImagingBBox null>>setpagedevice"
+*PageSize Letter/Letter (8.5x11in):    "<</PageSize[612 792]/ImagingBBox null>>setpagedevice"
+*PageSize Legal/Legal (8.5x14in):      "<</PageSize[612 1008]/ImagingBBox null>>setpagedevice"
+*PageSize Executive/Executive:         "<</PageSize[522 756]/ImagingBBox null>>setpagedevice"
+*PageSize B5/B5 JIS (182x257mm):       "<</PageSize[516 729]/ImagingBBox null>>setpagedevice"
+*PageSize A5/A5 (148x210mm):           "<</PageSize[420 595]/ImagingBBox null>>setpagedevice"
+*PageSize A6/A6 (105x148mm):           "<</PageSize[298 420]/ImagingBBox null>>setpagedevice"
+*PageSize 4x6/4x6 Photo:              "<</PageSize[288 432]/ImagingBBox null>>setpagedevice"
+*PageSize 5x7/5x7 Photo:              "<</PageSize[360 504]/ImagingBBox null>>setpagedevice"
+*PageSize 5x8/5x8:                    "<</PageSize[360 576]/ImagingBBox null>>setpagedevice"
+*PageSize 3.5x5/L-size Photo:         "<</PageSize[252 360]/ImagingBBox null>>setpagedevice"
+*PageSize Env10/Envelope #10:         "<</PageSize[297 684]/ImagingBBox null>>setpagedevice"
+*PageSize EnvDL/Envelope DL:          "<</PageSize[312 624]/ImagingBBox null>>setpagedevice"
+*PageSize EnvMonarch/Envelope Monarch: "<</PageSize[279 540]/ImagingBBox null>>setpagedevice"
+*PageSize EnvC5/Envelope C5:          "<</PageSize[459 649]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageSize
+
+*OpenUI *PageRegion: PickOne
+*OrderDependency: 10 AnySetup *PageRegion
+*DefaultPageRegion: A4
+*PageRegion A4/A4 (210x297mm):           "<</PageSize[595 842]/ImagingBBox null>>setpagedevice"
+*PageRegion Letter/Letter (8.5x11in):    "<</PageSize[612 792]/ImagingBBox null>>setpagedevice"
+*PageRegion Legal/Legal (8.5x14in):      "<</PageSize[612 1008]/ImagingBBox null>>setpagedevice"
+*PageRegion Executive/Executive:         "<</PageSize[522 756]/ImagingBBox null>>setpagedevice"
+*PageRegion B5/B5 JIS (182x257mm):       "<</PageSize[516 729]/ImagingBBox null>>setpagedevice"
+*PageRegion A5/A5 (148x210mm):           "<</PageSize[420 595]/ImagingBBox null>>setpagedevice"
+*PageRegion A6/A6 (105x148mm):           "<</PageSize[298 420]/ImagingBBox null>>setpagedevice"
+*PageRegion 4x6/4x6 Photo:              "<</PageSize[288 432]/ImagingBBox null>>setpagedevice"
+*PageRegion 5x7/5x7 Photo:              "<</PageSize[360 504]/ImagingBBox null>>setpagedevice"
+*PageRegion 5x8/5x8:                    "<</PageSize[360 576]/ImagingBBox null>>setpagedevice"
+*PageRegion 3.5x5/L-size Photo:         "<</PageSize[252 360]/ImagingBBox null>>setpagedevice"
+*PageRegion Env10/Envelope #10:         "<</PageSize[297 684]/ImagingBBox null>>setpagedevice"
+*PageRegion EnvDL/Envelope DL:          "<</PageSize[312 624]/ImagingBBox null>>setpagedevice"
+*PageRegion EnvMonarch/Envelope Monarch: "<</PageSize[279 540]/ImagingBBox null>>setpagedevice"
+*PageRegion EnvC5/Envelope C5:          "<</PageSize[459 649]/ImagingBBox null>>setpagedevice"
+*CloseUI: *PageRegion
+
+*DefaultImageableArea: A4
+*ImageableArea A4/A4:            "8.5 8.5 586.5 817.5"
+*ImageableArea Letter/Letter:    "8.5 8.5 603.5 767.5"
+*ImageableArea Legal/Legal:      "8.5 8.5 603.5 983.5"
+*ImageableArea Executive/Executive: "8.5 8.5 513.5 731.5"
+*ImageableArea B5/B5 JIS:        "8.5 8.5 507.5 704.5"
+*ImageableArea A5/A5:            "8.5 8.5 411.5 570.5"
+*ImageableArea A6/A6:            "8.5 8.5 289.5 395.5"
+*ImageableArea 4x6/4x6 Photo:    "0 0 288 432"
+*ImageableArea 5x7/5x7 Photo:    "0 0 360 504"
+*ImageableArea 5x8/5x8:          "0 0 360 576"
+*ImageableArea 3.5x5/L-size:     "0 0 252 360"
+*ImageableArea Env10/Envelope #10: "8.5 8.5 288.5 659.5"
+*ImageableArea EnvDL/Envelope DL:  "8.5 8.5 303.5 599.5"
+*ImageableArea EnvMonarch/Monarch: "8.5 8.5 270.5 515.5"
+*ImageableArea EnvC5/C5:           "8.5 8.5 450.5 624.5"
+
+*DefaultPaperDimension: A4
+*PaperDimension A4/A4:            "595 842"
+*PaperDimension Letter/Letter:    "612 792"
+*PaperDimension Legal/Legal:      "612 1008"
+*PaperDimension Executive/Executive: "522 756"
+*PaperDimension B5/B5 JIS:        "516 729"
+*PaperDimension A5/A5:            "420 595"
+*PaperDimension A6/A6:            "298 420"
+*PaperDimension 4x6/4x6 Photo:    "288 432"
+*PaperDimension 5x7/5x7 Photo:    "360 504"
+*PaperDimension 5x8/5x8:          "360 576"
+*PaperDimension 3.5x5/L-size:     "252 360"
+*PaperDimension Env10/Envelope #10: "297 684"
+*PaperDimension EnvDL/Envelope DL: "312 624"
+*PaperDimension EnvMonarch/Monarch: "279 540"
+*PaperDimension EnvC5/C5:          "459 649"
+
+*%=== Media / Paper Type ===
+*OpenUI *MediaType/Paper Type: PickOne
+*OrderDependency: 20 AnySetup *MediaType
+*DefaultMediaType: stationery
+*MediaType stationery/Plain Paper:         "<</MediaType(stationery)>>setpagedevice"
+*MediaType stationery-inkjet/Inkjet Paper: "<</MediaType(stationery-inkjet)>>setpagedevice"
+*MediaType photographic-glossy/Glossy Photo Paper: "<</MediaType(photographic-glossy)>>setpagedevice"
+*CloseUI: *MediaType
+
+*%=== Print Quality / Resolution ===
+*% Printer reports 300dpi native over IPP; quality maps to print-quality IPP attr
+*OpenUI *cupsPrintQuality/Print Quality: PickOne
+*OrderDependency: 30 AnySetup *cupsPrintQuality
+*DefaultcupsPrintQuality: 4
+*cupsPrintQuality 3/Normal:    "<</HWResolution[300 300]>>setpagedevice"
+*cupsPrintQuality 4/High:      "<</HWResolution[300 300]>>setpagedevice"
+*CloseUI: *cupsPrintQuality
+
+*%=== Color Mode ===
+*OpenUI *ColorModel/Color: PickOne
+*OrderDependency: 15 AnySetup *ColorModel
+*DefaultColorModel: RGB
+*ColorModel RGB/Color:
+  "<</cupsColorSpace 1/cupsBitsPerColor 8/cupsColorOrder 0/cupsNumColors 3>>setpagedevice"
+*ColorModel Gray/Black & White:
+  "<</cupsColorSpace 18/cupsBitsPerColor 8/cupsColorOrder 0/cupsNumColors 1>>setpagedevice"
+*CloseUI: *ColorModel
+
+*%=== Sides (manual duplex only — printer has no duplexer) ===
+*OpenUI *Duplex/Two-sided: PickOne
+*OrderDependency: 25 AnySetup *Duplex
+*DefaultDuplex: None
+*Duplex None/Off (1-sided): "<</Duplex false>>setpagedevice"
+*CloseUI: *Duplex
+
+*%=== Copies ===
+*OpenUI *Copies/Copies: PickOne
+*OrderDependency: 35 AnySetup *Copies
+*DefaultCopies: 1
+*Copies 1/1: ""
+*Copies 2/2: ""
+*Copies 3/3: ""
+*Copies 5/5: ""
+*Copies 10/10: ""
+*CloseUI: *Copies
+
+*DefaultFont: Courier
+*Font Courier: Standard "(002.004S)" Standard ROM
+*Font Courier-Bold: Standard "(002.004S)" Standard ROM
+*Font Courier-BoldOblique: Standard "(002.004S)" Standard ROM
+*Font Courier-Oblique: Standard "(002.004S)" Standard ROM
+*Font Helvetica: Standard "(001.006S)" Standard ROM
+*Font Helvetica-Bold: Standard "(001.007S)" Standard ROM
+*Font Helvetica-BoldOblique: Standard "(001.007S)" Standard ROM
+*Font Helvetica-Oblique: Standard "(001.006S)" Standard ROM
+*Font Times-Bold: Standard "(001.007S)" Standard ROM
+*Font Times-BoldItalic: Standard "(001.009S)" Standard ROM
+*Font Times-Italic: Standard "(001.007S)" Standard ROM
+*Font Times-Roman: Standard "(001.007S)" Standard ROM
+*Font Symbol: Special "(001.007S)" Special ROM
+
+*% End of PPD
